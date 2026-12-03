@@ -339,6 +339,149 @@ input,select,textarea{font-family:inherit;color:inherit}
 .status-menu button:hover{background:#fdf3f4}
 .status-menu button.on{background:#fdeef0;color:#a85c66}
 
+/* ══════════ 사이드 탭 · 캘린더 · 프로젝트 ══════════ */
+.side-tabs{
+  display:flex;gap:4px;background:#f7ece1;border:1px solid #efe2d4;border-radius:12px;padding:3px;flex:0 0 auto;
+}
+.side-tabs .side-tab{
+  flex:1 1 0;min-width:0;font-size:11px;font-weight:800;color:var(--ink2);padding:7px 2px;border-radius:9px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center;gap:3px;
+  transition:.15s;letter-spacing:-.3px;
+}
+.side-tabs .side-tab:hover{color:var(--ink);background:rgba(255,253,250,.75)}
+.side-tabs .side-tab.on{background:#fffdfa;color:#a05a63;box-shadow:0 2px 8px rgba(180,140,120,.15)}
+.side-pane{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}
+
+.calpane,.projpane{display:flex;flex-direction:column;gap:7px;flex:1 1 auto;min-height:0;padding:1px 1px 6px}
+.cal-head{display:flex;align-items:center;gap:5px;padding:1px 1px 0}
+.cal-head .ttl{
+  flex:1;min-width:0;text-align:center;font-size:13px;font-weight:900;letter-spacing:-.3px;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.cal-nav{
+  width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:#fff;border:1px solid #eddfd1;
+  display:grid;place-items:center;font-size:9px;color:#8a7565;transition:.14s;
+}
+.cal-nav:hover{background:#fffaf5;border-color:#e6cdc4;color:#6d5a4b}
+.cal-today{
+  font-size:10px;font-weight:800;color:var(--ink2);background:#fff;border:1px solid #eddfd1;
+  border-radius:999px;padding:5px 9px;flex:0 0 auto;transition:.14s;
+}
+.cal-today:hover{background:#fff7f8;border-color:#f0c9d0;color:#a05a63}
+.cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 1px}
+.cal-dow span{text-align:center;font-size:9.2px;font-weight:800;color:var(--ink3)}
+.cal-dow span.sun{color:#c98a8a}.cal-dow span.sat{color:#8c9dc2}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 1px}
+.cal-day{
+  position:relative;min-width:0;height:34px;border-radius:9px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:#6d5a4b;
+  font-variant-numeric:tabular-nums;transition:.14s;
+}
+.cal-day:hover{background:#fff4f4}
+.cal-day.out{opacity:.3;cursor:default}
+.cal-day.out:hover{background:transparent}
+.cal-day.sun{color:#c98a8a}.cal-day.sat{color:#8c9dc2}
+.cal-day.today{background:#fdeef0;color:#a05a63;font-weight:900;box-shadow:inset 0 0 0 1.5px #f3c9d0}
+.cal-day.sel{background:linear-gradient(135deg,#ffe4e8,#fff2e3);color:#9c5560;font-weight:900;box-shadow:inset 0 0 0 1.5px #f0a9b4}
+.cal-day .dots{display:flex;gap:2px;height:4px;align-items:center}
+.cal-day .dots i{width:3.5px;height:3.5px;border-radius:50%;background:#f0a9b4;display:block}
+.cal-day .dots i.dn{background:#a9d8c8}
+.cal-addbtn{margin-top:1px;padding:7px 10px;font-size:11px}
+.cal-sub{display:flex;align-items:center;gap:6px;padding:3px 3px 0}
+.cal-sub b{font-size:11.5px;letter-spacing:-.2px}
+.chipx{
+  font-size:9.5px;font-weight:800;color:#a05a63;background:#fdeef0;border:1px solid #f5d4d9;
+  border-radius:999px;padding:2px 7px;white-space:nowrap;
+}
+.chipx:hover{background:#fbe3e6}
+.ev-list,.pj-list{
+  flex:1 1 auto;min-height:64px;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:6px;
+  padding:1px 1px 6px;overscroll-behavior:contain;
+}
+.pane-empty{
+  text-align:center;color:var(--ink3);font-size:10.5px;line-height:1.75;padding:15px 10px;
+  background:#fdfaf5;border:1px dashed #eee0d0;border-radius:12px;
+}
+.pane-empty b{color:#a06a63;font-weight:800}
+.ev{
+  display:flex;gap:7px;align-items:flex-start;background:#fffdfa;border:1px solid #f2e7db;
+  border-radius:12px;padding:7px 8px;animation:pop .22s ease;
+}
+.ev.past{opacity:.72}
+.ev.done{background:#fbfaf7;border-color:#eef0e9}
+.ev.done .ev-t{text-decoration:line-through;color:var(--ink3)}
+.ev-ck{
+  width:17px;height:17px;flex:0 0 17px;margin-top:1px;border-radius:6px;border:1.5px solid #e3d2c2;
+  background:#fff;font-size:10px;font-weight:900;line-height:1;color:transparent;display:grid;place-items:center;
+  transition:.14s;padding:0;
+}
+.ev-ck:hover{border-color:#c9e2d6;background:#f5fbf8}
+.ev-ck.on{background:#a9d8c8;border-color:#8cc8b3;color:#2f6d57}
+.ev-b{flex:1;min-width:0}
+.ev-t{font-size:11.8px;font-weight:800;letter-spacing:-.2px;line-height:1.4;word-break:break-word}
+.ev-m{display:flex;flex-wrap:wrap;gap:2px 6px;margin-top:2px;font-size:9.5px;color:var(--ink3);line-height:1.4}
+.ev-m b{font-weight:800;color:#a06a63}
+.ev-note{font-size:9.8px;color:#8a7a6c;line-height:1.45;margin-top:2px;word-break:break-word}
+.ev-del{
+  width:20px;height:20px;flex:0 0 20px;border-radius:7px;color:#c0aa9f;font-size:10px;
+  display:grid;place-items:center;transition:.14s;padding:0;
+}
+.ev-del:hover{background:#fdf0f0;color:#c07070}
+details.ev-old{border-top:1px dashed #eddfd0;padding-top:5px;margin-top:1px}
+details.ev-old > summary{
+  cursor:pointer;list-style:none;font-size:9.8px;font-weight:800;color:var(--ink3);padding:2px 3px;
+  display:flex;align-items:center;gap:4px;
+}
+details.ev-old > summary::-webkit-details-marker{display:none}
+details.ev-old > summary::after{content:"▾";margin-left:auto;font-size:9px}
+details.ev-old[open] > summary::after{content:"▴"}
+details.ev-old .ev{margin-top:5px}
+
+.mini-form{
+  background:#fffdfa;border:1px solid #f0e2d2;border-radius:13px;padding:9px;display:flex;
+  flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(150,120,95,.07);flex:0 0 auto;
+}
+.mini-form input,.mini-form select{
+  width:100%;border:1px solid #eddfd0;border-radius:9px;padding:7px 9px;font-size:11.5px;
+  background:#fff;outline:none;transition:.15s;min-width:0;
+}
+.mini-form input:focus,.mini-form select:focus{border-color:#f0b6bd;box-shadow:0 0 0 3px rgba(240,169,180,.13)}
+.mini-form input::placeholder{color:#bcac9d}
+.mini-form .row{display:flex;gap:5px}
+.mini-form .row input{flex:1 1 0}
+.mini-form .tip{font-size:9.5px;color:var(--ink3);line-height:1.4}
+.mini-form .tip b{color:#a06a63;font-weight:800}
+.mini-form .acts{display:flex;gap:5px}
+.mini-form .acts .btn{flex:1;padding:7px 9px;font-size:11px;border-radius:9px}
+
+.proj-sum{display:flex;gap:4px;flex:0 0 auto}
+.proj-sum span{
+  flex:1 1 0;text-align:center;background:#fffdfa;border:1px solid #f2e7db;border-radius:11px;
+  padding:5px 2px 6px;font-size:9.3px;font-weight:700;color:var(--ink3);line-height:1.3;
+}
+.proj-sum b{display:block;font-size:14px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
+.proj-sum .doing b{color:#5474bb}
+.proj-sum .done b{color:#3e8a6b}
+.pj{
+  background:#fffdfa;border:1px solid #f2e7db;border-radius:13px;padding:8px 9px;
+  display:flex;flex-direction:column;gap:3px;animation:pop .22s ease;
+}
+.pj.done{background:#fbfaf7;border-color:#eef0e9}
+.pj.done .pj-t{color:var(--ink3)}
+.pj-top{display:flex;align-items:flex-start;gap:5px}
+.pj-t{flex:1;min-width:0;font-size:11.8px;font-weight:800;letter-spacing:-.2px;line-height:1.4;word-break:break-word}
+.pj-st{
+  flex:0 0 auto;font-size:9.3px;font-weight:800;padding:3px 7px;border-radius:999px;white-space:nowrap;
+  transition:.14s;border:1px solid transparent;
+}
+.pj-st:hover{transform:translateY(-1px);filter:brightness(.985)}
+.pj-st.planning{background:#fff3e6;color:#b07a45;border-color:#f6e0c6}
+.pj-st.doing{background:#eaf0fd;color:#5474bb;border-color:#d6e0f7}
+.pj-st.done{background:#e8f6ef;color:#3e8a6b;border-color:#d2ecdf}
+.pj-ow{font-size:9.8px;color:#8a7a6c;line-height:1.4}
+.pj-ow b{font-weight:800;color:#7a6a5c}
+.pj-memo{font-size:9.8px;color:var(--ink3);line-height:1.45;word-break:break-word}
+
 /* ══════════ 모바일 패널 ══════════ */
 #mobilePanel{display:none}
 .mtabs{
@@ -454,6 +597,13 @@ details.guide .in .warn{color:#b4675f}
   }
   .staff-list{max-height:none;flex:1 1 auto;padding-bottom:6px}
   .chat-log{flex:1 1 auto;min-height:0}
+  .mtabs{gap:5px;padding:8px 10px 4px}
+  .mtab{font-size:10.6px;padding:7px 4px;gap:4px;letter-spacing:-.35px}
+  .mtab b{font-size:9.2px;padding:1px 4px}
+  .mpane.calpane,.mpane.projpane{overflow-y:auto;overscroll-behavior:contain}
+  .mpane.calpane .ev-list,.mpane.projpane .pj-list{overflow:visible;flex:0 0 auto;min-height:0}
+  .cal-day{height:38px;font-size:12px}
+  .cal-head .ttl{font-size:14px}
   #cmdbar{padding:6px 8px calc(8px + env(safe-area-inset-bottom));background:#fffdfa;border-top:1px solid #f0e3d4}
   .bar{box-shadow:none;border:none;padding:0;gap:6px;background:transparent}
   .sel-chip{padding:3px;border-radius:11px}
@@ -493,6 +643,13 @@ details.guide .in .warn{color:#b4675f}
       <button class="icon-btn" id="btnSettings" title="DB 연결 / 설정" aria-label="설정">⚙️</button>
     </header>
 
+    <div class="side-tabs">
+      <button class="side-tab on" data-tab="office">💬 오피스</button>
+      <button class="side-tab" data-tab="cal">📅 캘린더</button>
+      <button class="side-tab" data-tab="proj">📌 프로젝트</button>
+    </div>
+
+    <div class="side-pane" id="sideOffice">
     <div class="duty-row">
       <span class="c">출근 <b id="onCount">0</b> <i>/</i> <span id="totalCount">0</span></span>
       <button class="pill-btn" id="btnAllToggle">전체 퇴근</button>
@@ -510,6 +667,64 @@ details.guide .in .warn{color:#b4675f}
     <div class="share-row">
       <button class="btn ghost js-share">🔗 방 링크 복사</button>
       <button class="btn ghost" id="btnGuide">📖 안내</button>
+    </div>
+    </div>
+
+    <div class="side-pane calpane hide" id="sideCal">
+      <div class="cal-head">
+        <button class="cal-nav" data-act="cal-prev" title="이전 달" aria-label="이전 달">◀</button>
+        <div class="ttl js-cal-ttl">—</div>
+        <button class="cal-nav" data-act="cal-next" title="다음 달" aria-label="다음 달">▶</button>
+        <button class="cal-today" data-act="cal-today">오늘</button>
+      </div>
+      <div class="cal-dow"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+      <div class="cal-grid js-cal-grid"></div>
+      <button class="btn dashed cal-addbtn" data-act="cal-add">＋ 일정 추가</button>
+      <div class="mini-form js-ev-form hide">
+        <input name="ev-title" type="text" maxlength="60" placeholder="일정 제목 (필수)" autocomplete="off"/>
+        <div class="row">
+          <input name="ev-date" type="date" aria-label="날짜"/>
+          <input name="ev-time" type="time" aria-label="시간 (선택)"/>
+        </div>
+        <input name="ev-memo" type="text" maxlength="120" placeholder="한 줄 메모 (선택)" autocomplete="off"/>
+        <div class="tip">작성자 <b class="js-ev-author">나</b> · 시간을 비우면 종일 일정</div>
+        <div class="acts">
+          <button class="btn ghost" data-act="ev-cancel">취소</button>
+          <button class="btn primary" data-act="ev-save">저장</button>
+        </div>
+      </div>
+      <div class="cal-sub">
+        <b class="js-cal-listttl">다가오는 일정</b>
+        <button class="chipx js-cal-all hide" data-act="cal-all">전체 보기</button>
+      </div>
+      <div class="ev-list js-ev-list"></div>
+    </div>
+
+    <div class="side-pane projpane hide" id="sideProj">
+      <div class="proj-sum">
+        <span>전체<b class="js-pj-all">0</b></span>
+        <span class="doing">진행중<b class="js-pj-doing">0</b></span>
+        <span class="done">완료<b class="js-pj-done">0</b></span>
+      </div>
+      <button class="btn dashed cal-addbtn" data-act="pj-add">＋ 프로젝트 추가</button>
+      <div class="mini-form js-pj-form hide">
+        <input name="pj-title" type="text" maxlength="60" placeholder="프로젝트명 (필수)" autocomplete="off"/>
+        <div class="row">
+          <select name="pj-st" aria-label="상태">
+            <option value="planning">기획중</option>
+            <option value="doing">진행중</option>
+            <option value="done">완료</option>
+          </select>
+          <input name="pj-owner" type="text" maxlength="14" list="pjOwners" placeholder="담당 피클 (선택)" autocomplete="off"/>
+        </div>
+        <input name="pj-memo" type="text" maxlength="120" placeholder="한 줄 메모 · 다음 할 일 (선택)" autocomplete="off"/>
+        <div class="acts">
+          <button class="btn ghost" data-act="pj-cancel">취소</button>
+          <button class="btn primary" data-act="pj-save">저장</button>
+        </div>
+      </div>
+      <div class="cal-sub"><b>프로젝트</b><span class="js-pj-hint"></span></div>
+      <div class="pj-list js-pj-list"></div>
     </div>
   </aside>
 
@@ -542,20 +757,77 @@ details.guide .in .warn{color:#b4675f}
     <!-- 모바일 패널 -->
     <div id="mobilePanel">
       <div class="mtabs">
-        <button class="mtab on" data-tab="chat">전체 채팅</button>
+        <button class="mtab on" data-tab="chat">실시간 채팅</button>
         <button class="mtab" data-tab="staff">출근 멤버 <b id="mtabCount">0</b></button>
+        <button class="mtab" data-tab="cal">📅 캘린더</button>
+        <button class="mtab" data-tab="proj">📌 프로젝트</button>
       </div>
-      <div class="mpane" id="paneChat">
+      <div class="mpane" data-pane="chat" id="paneChat">
         <div class="chat-log js-chatlog" id="chatLogMob"></div>
         <div class="share-row" style="padding:0 4px 6px"><button class="btn ghost js-share">🔗 방 링크 복사</button></div>
       </div>
-      <div class="mpane hide" id="paneStaff">
+      <div class="mpane hide" data-pane="staff" id="paneStaff">
         <button class="btn dashed" id="btnAddPickle2" style="margin:0 4px 6px">＋ 새 피클 입장</button>
         <div class="staff-list js-stafflist" id="staffListMob"></div>
         <div class="share-row" style="padding:2px 4px 6px">
           <button class="btn ghost" id="btnGuide2">📖 Firebase 안내</button>
           <button class="btn ghost" id="btnSettings2">⚙️ DB 연결</button>
         </div>
+      </div>
+      <div class="mpane calpane hide" data-pane="cal">
+        <div class="cal-head">
+          <button class="cal-nav" data-act="cal-prev" title="이전 달" aria-label="이전 달">◀</button>
+          <div class="ttl js-cal-ttl">—</div>
+          <button class="cal-nav" data-act="cal-next" title="다음 달" aria-label="다음 달">▶</button>
+          <button class="cal-today" data-act="cal-today">오늘</button>
+        </div>
+        <div class="cal-dow"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+        <div class="cal-grid js-cal-grid"></div>
+        <button class="btn dashed cal-addbtn" data-act="cal-add">＋ 일정 추가</button>
+        <div class="mini-form js-ev-form hide">
+          <input name="ev-title" type="text" maxlength="60" placeholder="일정 제목 (필수)" autocomplete="off"/>
+          <div class="row">
+            <input name="ev-date" type="date" aria-label="날짜"/>
+            <input name="ev-time" type="time" aria-label="시간 (선택)"/>
+          </div>
+          <input name="ev-memo" type="text" maxlength="120" placeholder="한 줄 메모 (선택)" autocomplete="off"/>
+          <div class="tip">작성자 <b class="js-ev-author">나</b> · 시간을 비우면 종일 일정</div>
+          <div class="acts">
+            <button class="btn ghost" data-act="ev-cancel">취소</button>
+            <button class="btn primary" data-act="ev-save">저장</button>
+          </div>
+        </div>
+        <div class="cal-sub">
+          <b class="js-cal-listttl">다가오는 일정</b>
+          <button class="chipx js-cal-all hide" data-act="cal-all">전체 보기</button>
+        </div>
+        <div class="ev-list js-ev-list"></div>
+      </div>
+      <div class="mpane projpane hide" data-pane="proj">
+        <div class="proj-sum">
+          <span>전체<b class="js-pj-all">0</b></span>
+          <span class="doing">진행중<b class="js-pj-doing">0</b></span>
+          <span class="done">완료<b class="js-pj-done">0</b></span>
+        </div>
+        <button class="btn dashed cal-addbtn" data-act="pj-add">＋ 프로젝트 추가</button>
+        <div class="mini-form js-pj-form hide">
+          <input name="pj-title" type="text" maxlength="60" placeholder="프로젝트명 (필수)" autocomplete="off"/>
+          <div class="row">
+            <select name="pj-st" aria-label="상태">
+              <option value="planning">기획중</option>
+              <option value="doing">진행중</option>
+              <option value="done">완료</option>
+            </select>
+            <input name="pj-owner" type="text" maxlength="14" list="pjOwners" placeholder="담당 피클 (선택)" autocomplete="off"/>
+          </div>
+          <input name="pj-memo" type="text" maxlength="120" placeholder="한 줄 메모 · 다음 할 일 (선택)" autocomplete="off"/>
+          <div class="acts">
+            <button class="btn ghost" data-act="pj-cancel">취소</button>
+            <button class="btn primary" data-act="pj-save">저장</button>
+          </div>
+        </div>
+        <div class="cal-sub"><b>프로젝트</b><span class="js-pj-hint"></span></div>
+        <div class="pj-list js-pj-list"></div>
       </div>
     </div>
 
@@ -686,6 +958,7 @@ details.guide .in .warn{color:#b4675f}
   </div>
 </div>
 
+<datalist id="pjOwners"></datalist>
 <div id="toast"></div>
 <script>/* ═══════════════════════════════════════════════════════════
    합동 비서실 · 실시간 오피스 (단일 파일 웹앱)
@@ -745,6 +1018,23 @@ const pad2 = n => String(n).padStart(2, '0');
 const hhmm = ts => { const d = new Date(ts || Date.now()); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
 const newUid = () => 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const newMsgId = () => Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+const newDocId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+/* 날짜 · 일정 · 프로젝트 공통 */
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const dateStr = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+const todayStr = () => dateStr(new Date());
+const parseYMD = s => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null;
+};
+const evSort = (a, b) =>
+  String(a.date || '').localeCompare(String(b.date || '')) ||
+  String(a.time || '99:99').localeCompare(String(b.time || '99:99')) ||
+  ((a.ts || 0) - (b.ts || 0));
+const PJ_LABEL = { planning: '기획중', doing: '진행중', done: '완료' };
+const PJ_ORDER = { doing: 0, planning: 1, done: 2 };
+const PJ_NEXT  = { planning: 'doing', doing: 'done', done: 'planning' };
 const depthScale = y => Math.min(1.16, Math.max(.9, .88 + (y - 400) * .00045));
 const normDb = u => {
   u = (u || '').trim();
@@ -777,7 +1067,7 @@ let myName = '', myAv = 'pickle', myRole = '';
 let mySeat = 0, myDuty = false, mySt = 'working';
 
 /* ── 4. 상태 ── */
-let S = { members:{}, list:[], msgs:[], me:null };
+let S = { members:{}, list:[], msgs:[], events:[], projects:[], me:null };
 
 function applyState(raw) {
   raw = raw || {};
@@ -810,7 +1100,39 @@ function applyState(raw) {
     .sort((a, b) => (a.ts || 0) - (b.ts || 0))
     .slice(-80);
 
+  const events = Object.keys(raw.events || {})
+    .map(id => Object.assign({ id }, raw.events[id]))
+    .filter(e => e && e.date)
+    .map(e => ({
+      id: e.id,
+      title: String(e.title || '').slice(0, 60),
+      date: String(e.date).slice(0, 10),
+      time: String(e.time || '').slice(0, 5),
+      memo: String(e.memo || '').slice(0, 120),
+      author: String(e.author || '').slice(0, 14),
+      uid: String(e.uid || '').slice(0, 24),
+      done: !!e.done,
+      ts: +e.ts || 0
+    }))
+    .sort(evSort);
+
+  const projects = Object.keys(raw.projects || {})
+    .map(id => Object.assign({ id }, raw.projects[id]))
+    .filter(p => p && p.title)
+    .map(p => ({
+      id: p.id,
+      title: String(p.title).slice(0, 60),
+      st: (p.st === 'doing' || p.st === 'done') ? p.st : 'planning',
+      owner: String(p.owner || '').slice(0, 14),
+      memo: String(p.memo || '').slice(0, 120),
+      author: String(p.author || '').slice(0, 14),
+      ts: +p.ts || 0
+    }))
+    .sort((a, b) => (PJ_ORDER[a.st] - PJ_ORDER[b.st]) || (b.ts - a.ts));
+
   S.members = mem;
+  S.events = events;
+  S.projects = projects;
   S.list = Object.values(mem).sort((a, b) =>
     (b.online ? 1 : 0) - (a.online ? 1 : 0) ||
     (b.duty ? 1 : 0) - (a.duty ? 1 : 0) ||
@@ -861,6 +1183,34 @@ function demoTransport(room) {
       state.msgs = state.msgs || {};
       state.msgs[msg.id] = msg;
       trim(state);
+      this.commit();
+    },
+    pushEvent(ev) {
+      state.events = state.events || {};
+      state.events[ev.id] = ev;
+      this.commit();
+    },
+    updateEvent(id, patch) {
+      state.events = state.events || {};
+      state.events[id] = Object.assign({}, state.events[id], patch, { id });
+      this.commit();
+    },
+    removeEvent(id) {
+      if (state.events) delete state.events[id];
+      this.commit();
+    },
+    pushProject(pr) {
+      state.projects = state.projects || {};
+      state.projects[pr.id] = pr;
+      this.commit();
+    },
+    updateProject(id, patch) {
+      state.projects = state.projects || {};
+      state.projects[id] = Object.assign({}, state.projects[id], patch, { id });
+      this.commit();
+    },
+    removeProject(id) {
+      if (state.projects) delete state.projects[id];
       this.commit();
     },
     setAllDuty(on) {
@@ -917,6 +1267,24 @@ async function sdkTransport(dbUrl, room) {
     },
     pushMsg(msg) {
       return dbMod.set(dbMod.ref(db, 'rooms/' + room + '/msgs/' + msg.id), msg);
+    },
+    pushEvent(ev) {
+      return dbMod.set(dbMod.ref(db, 'rooms/' + room + '/events/' + ev.id), ev);
+    },
+    updateEvent(id, patch) {
+      return dbMod.update(dbMod.ref(db, 'rooms/' + room + '/events/' + id), patch);
+    },
+    removeEvent(id) {
+      return dbMod.remove(dbMod.ref(db, 'rooms/' + room + '/events/' + id));
+    },
+    pushProject(pr) {
+      return dbMod.set(dbMod.ref(db, 'rooms/' + room + '/projects/' + pr.id), pr);
+    },
+    updateProject(id, patch) {
+      return dbMod.update(dbMod.ref(db, 'rooms/' + room + '/projects/' + id), patch);
+    },
+    removeProject(id) {
+      return dbMod.remove(dbMod.ref(db, 'rooms/' + room + '/projects/' + id));
     },
     setAllDuty(on) {
       const patch = {};
@@ -990,6 +1358,24 @@ function restTransport(dbUrl, room) {
     },
     pushMsg(msg) {
       return write('/msgs/' + msg.id, 'PUT', msg).then(() => this.kick());
+    },
+    pushEvent(ev) {
+      return write('/events/' + encodeURIComponent(ev.id), 'PUT', ev).then(() => this.kick());
+    },
+    updateEvent(id, patch) {
+      return write('/events/' + encodeURIComponent(id), 'PATCH', patch).then(() => this.kick());
+    },
+    removeEvent(id) {
+      return write('/events/' + encodeURIComponent(id), 'DELETE').then(() => this.kick());
+    },
+    pushProject(pr) {
+      return write('/projects/' + encodeURIComponent(pr.id), 'PUT', pr).then(() => this.kick());
+    },
+    updateProject(id, patch) {
+      return write('/projects/' + encodeURIComponent(id), 'PATCH', patch).then(() => this.kick());
+    },
+    removeProject(id) {
+      return write('/projects/' + encodeURIComponent(id), 'DELETE').then(() => this.kick());
     },
     setAllDuty(on) {
       const members = {};
@@ -1537,6 +1923,8 @@ function renderAll() {
   renderStaff();
   renderChat();
   renderChars();
+  renderCal();
+  renderProjects();
   updateMeUI();
 }
 
@@ -1731,6 +2119,256 @@ function goRoom(dbUrl, room) {
   location.href = u.href;
 }
 
+/* ── 12-1. 캘린더 (rooms/{room}/events) · 프로젝트 (rooms/{room}/projects) ── */
+let calCur = (() => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; })();
+let calSel = '';              // '' 이면 전체, 'YYYY-MM-DD' 이면 그 날짜만
+let evFormOpen = false, pjFormOpen = false;
+let calSig = '', pjSig = '';
+
+function shiftMonth(delta) {
+  const d = new Date(calCur.y, calCur.m + delta, 1);
+  calCur = { y: d.getFullYear(), m: d.getMonth() };
+}
+
+function evItemHTML(e) {
+  const p = parseYMD(e.date) || { y: 2000, m: 0, d: 1 };
+  const dow = new Date(p.y, p.m, p.d).getDay();
+  const dtxt = `${p.m + 1}/${p.d} (${WD[dow]})`;
+  return `<div class="ev ${e.done ? 'done' : ''} ${e.date < todayStr() ? 'past' : ''}">
+    <button class="ev-ck ${e.done ? 'on' : ''}" data-act="ev-toggle" data-id="${e.id}" title="완료 체크" aria-label="완료 체크">✓</button>
+    <div class="ev-b">
+      <div class="ev-t">${esc(e.title)}</div>
+      <div class="ev-m"><b>${dtxt}</b><span>${e.time ? esc(e.time) : '종일'}</span>${e.author ? `<span>· ${esc(e.author)}</span>` : ''}</div>
+      ${e.memo ? `<div class="ev-note">${esc(e.memo)}</div>` : ''}
+    </div>
+    <button class="ev-del" data-act="ev-del" data-id="${e.id}" title="삭제" aria-label="삭제">✕</button>
+  </div>`;
+}
+
+function renderCal() {
+  const sig = S.events.map(e => [e.id, e.title, e.date, e.time, e.memo, e.author, e.done ? 1 : 0].join('~')).join('|')
+    + '#' + calCur.y + '-' + calCur.m + '#' + calSel + '#' + (myName || '');
+  const dirty = sig !== calSig;
+  const y = calCur.y, m = calCur.m;
+  const tStr = todayStr();
+  let gridHTML = '', listHTML = '', listTitle = '다가오는 일정';
+
+  if (dirty) {
+    calSig = sig;
+    const startDow = new Date(y, m, 1).getDay();
+    const daysIn = new Date(y, m + 1, 0).getDate();
+    const prevDays = new Date(y, m, 0).getDate();
+    const byDate = {};
+    S.events.forEach(e => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+
+    const cells = [];
+    for (let i = startDow - 1; i >= 0; i--) cells.push({ out: true, d: prevDays - i });
+    for (let d = 1; d <= daysIn; d++) cells.push({ out: false, d, date: `${y}-${pad2(m + 1)}-${pad2(d)}` });
+    let nx = 1;
+    while (cells.length % 7 !== 0 || cells.length < 35) cells.push({ out: true, d: nx++ });
+
+    gridHTML = cells.map((c, i) => {
+      const dow = i % 7;
+      const wd = dow === 0 ? ' sun' : (dow === 6 ? ' sat' : '');
+      if (c.out) return `<span class="cal-day out${wd}">${c.d}</span>`;
+      const evs = byDate[c.date] || [];
+      const dots = evs.slice(0, 3).map(e => `<i class="${e.done ? 'dn' : ''}"></i>`).join('');
+      const cls = 'cal-day' + wd + (c.date === tStr ? ' today' : '') + (c.date === calSel ? ' sel' : '');
+      return `<button class="${cls}" data-act="cal-day" data-date="${c.date}" title="${evs.length ? evs.length + '개 일정' : c.date}">${c.d}<span class="dots">${dots}</span></button>`;
+    }).join('');
+
+    let scoped = S.events;
+    if (calSel) {
+      const p = parseYMD(calSel);
+      scoped = S.events.filter(e => e.date === calSel);
+      listTitle = p ? `${p.m + 1}월 ${p.d}일 (${WD[new Date(p.y, p.m, p.d).getDay()]}) 일정` : '일정';
+    }
+
+    if (!S.events.length) {
+      listHTML = `<div class="pane-empty">아직 등록된 일정이 없어요.<br/><b>＋ 일정 추가</b>로 함께 공유할 일정을 넣어 보세요.</div>`;
+    } else if (!scoped.length) {
+      listHTML = `<div class="pane-empty">이 날짜에는 일정이 없어요.<br/><b>＋ 일정 추가</b>로 넣어 보세요.</div>`;
+    } else if (calSel) {
+      listHTML = scoped.slice().sort(evSort).map(evItemHTML).join('');
+    } else {
+      const up = scoped.filter(e => e.date >= tStr).sort(evSort);
+      const old = scoped.filter(e => e.date < tStr).sort((a, b) => evSort(b, a));
+      listHTML = up.map(evItemHTML).join('') || `<div class="pane-empty">다가오는 일정이 없어요.<br/>지난 일정은 아래에서 볼 수 있어요.</div>`;
+      if (old.length) listHTML += `<details class="ev-old"><summary>지난 일정 ${old.length}개</summary>${old.map(evItemHTML).join('')}</details>`;
+    }
+  }
+
+  $$('.calpane').forEach(pane => {
+    if (dirty) {
+      const ttl = pane.querySelector('.js-cal-ttl'); if (ttl) ttl.textContent = `${y}년 ${m + 1}월`;
+      const grid = pane.querySelector('.js-cal-grid'); if (grid) grid.innerHTML = gridHTML;
+      const lt = pane.querySelector('.js-cal-listttl'); if (lt) lt.textContent = listTitle;
+      const lst = pane.querySelector('.js-ev-list'); if (lst) lst.innerHTML = listHTML;
+    }
+    const all = pane.querySelector('.js-cal-all'); if (all) all.classList.toggle('hide', !calSel);
+    const au = pane.querySelector('.js-ev-author'); if (au) au.textContent = myName || '나';
+    const form = pane.querySelector('.js-ev-form'); if (form) form.classList.toggle('hide', !evFormOpen);
+  });
+}
+
+function syncEvDateInputs() {
+  if (!calSel) return;
+  $$('.js-ev-form').forEach(f => {
+    const dt = f.querySelector('[name="ev-date"]');
+    if (dt) dt.value = calSel;
+  });
+}
+
+function openEvForm(pane) {
+  if (!myName) { openGate(); return; }
+  evFormOpen = true;
+  if (pane) {
+    const f = pane.querySelector('.js-ev-form');
+    const dt = f && f.querySelector('[name="ev-date"]');
+    if (dt && !dt.value) dt.value = calSel || todayStr();
+  }
+  renderCal();
+  if (pane) {
+    const f = pane.querySelector('.js-ev-form');
+    if (f) {
+      try { f.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      setTimeout(() => { const t = f.querySelector('[name="ev-title"]'); if (t) t.focus(); }, 70);
+    }
+  }
+}
+
+function saveEvent(pane) {
+  if (!myName) { openGate(); return; }
+  const f = pane && pane.querySelector('.js-ev-form');
+  if (!f) return;
+  const titleEl = f.querySelector('[name="ev-title"]');
+  const dateEl = f.querySelector('[name="ev-date"]');
+  const timeEl = f.querySelector('[name="ev-time"]');
+  const memoEl = f.querySelector('[name="ev-memo"]');
+  const title = titleEl.value.trim().slice(0, 60);
+  const date = dateEl.value.trim();
+  const time = timeEl.value.trim();
+  const memo = memoEl.value.trim().slice(0, 120);
+  if (!title) { toast('일정 제목을 적어주세요'); titleEl.focus(); return; }
+  if (!parseYMD(date)) { toast('날짜를 골라주세요'); dateEl.focus(); return; }
+  const ev = { id: newDocId('e'), title, date, time, memo, author: myName, uid: myUid, done: false, ts: Date.now() };
+  save(() => api.pushEvent(ev), '일정을 저장하지 못했어요 · DB 권한을 확인하세요');
+  titleEl.value = ''; timeEl.value = ''; memoEl.value = '';
+  evFormOpen = false;
+  calSel = date;
+  const p = parseYMD(date);
+  if (p) calCur = { y: p.y, m: p.m };
+  toast('📅 일정을 넣었어요');
+  renderCal();
+}
+
+function toggleEvent(id) {
+  const e = S.events.find(x => x.id === id);
+  if (!e) return;
+  save(() => api.updateEvent(id, { done: !e.done, ts: Date.now() }), '일정을 바꾸지 못했어요 · DB 권한을 확인하세요');
+}
+
+function deleteEvent(id) {
+  const e = S.events.find(x => x.id === id);
+  if (!e) return;
+  if (!confirm(`이 일정을 삭제할까요?\n\n${e.title} (${e.date})`)) return;
+  save(() => api.removeEvent(id), '일정을 삭제하지 못했어요 · DB 권한을 확인하세요');
+}
+
+function pjItemHTML(p) {
+  return `<div class="pj ${p.st}">
+    <div class="pj-top">
+      <div class="pj-t">${esc(p.title)}</div>
+      <button class="pj-st ${p.st}" data-act="pj-st" data-id="${p.id}" title="눌러서 상태 바꾸기">${PJ_LABEL[p.st] || '기획중'}</button>
+      <button class="ev-del" data-act="pj-del" data-id="${p.id}" title="삭제" aria-label="삭제">✕</button>
+    </div>
+    ${p.owner ? `<div class="pj-ow">👤 담당 <b>${esc(p.owner)}</b></div>` : ''}
+    ${p.memo ? `<div class="pj-memo">${esc(p.memo)}</div>` : ''}
+  </div>`;
+}
+
+function renderProjects() {
+  const sig = S.projects.map(p => [p.id, p.title, p.st, p.owner, p.memo].join('~')).join('|')
+    + '#' + S.list.map(m => m.name).join(',');
+  const dirty = sig !== pjSig;
+  const all = S.projects.length;
+  const doing = S.projects.filter(p => p.st === 'doing').length;
+  const done = S.projects.filter(p => p.st === 'done').length;
+  let listHTML = '';
+
+  if (dirty) {
+    pjSig = sig;
+    listHTML = all
+      ? S.projects.map(pjItemHTML).join('')
+      : `<div class="pane-empty">아직 프로젝트가 없어요.<br/><b>＋ 프로젝트 추가</b>로 함께 볼 프로젝트를 만들어 보세요.</div>`;
+  }
+
+  const dl = $('#pjOwners');
+  if (dl) dl.innerHTML = S.list.map(m => `<option value="${esc(m.name)}"></option>`).join('');
+
+  $$('.projpane').forEach(pane => {
+    if (dirty) {
+      const a = pane.querySelector('.js-pj-all'); if (a) a.textContent = all;
+      const d = pane.querySelector('.js-pj-doing'); if (d) d.textContent = doing;
+      const c = pane.querySelector('.js-pj-done'); if (c) c.textContent = done;
+      const lst = pane.querySelector('.js-pj-list'); if (lst) lst.innerHTML = listHTML;
+    }
+    const form = pane.querySelector('.js-pj-form'); if (form) form.classList.toggle('hide', !pjFormOpen);
+  });
+}
+
+function openPjForm(pane) {
+  if (!myName) { openGate(); return; }
+  pjFormOpen = true;
+  renderProjects();
+  if (pane) {
+    const f = pane.querySelector('.js-pj-form');
+    if (f) {
+      try { f.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      setTimeout(() => { const t = f.querySelector('[name="pj-title"]'); if (t) t.focus(); }, 70);
+    }
+  }
+}
+
+function saveProject(pane) {
+  if (!myName) { openGate(); return; }
+  const f = pane && pane.querySelector('.js-pj-form');
+  if (!f) return;
+  const titleEl = f.querySelector('[name="pj-title"]');
+  const stEl = f.querySelector('[name="pj-st"]');
+  const ownerEl = f.querySelector('[name="pj-owner"]');
+  const memoEl = f.querySelector('[name="pj-memo"]');
+  const title = titleEl.value.trim().slice(0, 60);
+  const st = stEl.value;
+  const owner = ownerEl.value.trim().slice(0, 14);
+  const memo = memoEl.value.trim().slice(0, 120);
+  if (!title) { toast('프로젝트명을 적어주세요'); titleEl.focus(); return; }
+  const pr = {
+    id: newDocId('p'), title,
+    st: (st === 'doing' || st === 'done') ? st : 'planning',
+    owner, memo, author: myName, ts: Date.now()
+  };
+  save(() => api.pushProject(pr), '프로젝트를 저장하지 못했어요 · DB 권한을 확인하세요');
+  titleEl.value = ''; ownerEl.value = ''; memoEl.value = ''; stEl.value = 'planning';
+  pjFormOpen = false;
+  toast('📌 프로젝트를 추가했어요');
+  renderProjects();
+}
+
+function cycleProject(id) {
+  const p = S.projects.find(x => x.id === id);
+  if (!p) return;
+  const st = PJ_NEXT[p.st] || 'planning';
+  save(() => api.updateProject(id, { st, ts: Date.now() }), '상태를 바꾸지 못했어요 · DB 권한을 확인하세요');
+}
+
+function deleteProject(id) {
+  const p = S.projects.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`이 프로젝트를 삭제할까요?\n\n${p.title}`)) return;
+  save(() => api.removeProject(id), '프로젝트를 삭제하지 못했어요 · DB 권한을 확인하세요');
+}
+
 /* ── 13. 이벤트 배선 ── */
 function wire() {
   $('#btnSend').addEventListener('click', send);
@@ -1815,20 +2453,72 @@ function wire() {
     catch (e) { $('#setLink').select(); toast('아래 주소를 직접 복사해 주세요'); }
   });
   $('#setClear').addEventListener('click', () => {
-    if (!confirm('이 방의 멤버·채팅을 모두 지울까요? 되돌릴 수 없어요.')) return;
+    if (!confirm('이 방의 멤버·채팅·일정·프로젝트를 모두 지울까요? 되돌릴 수 없어요.')) return;
     save(() => api.clear(), '방을 비우지 못했어요');
     setTimeout(() => { if (myName) writeMe({ seat: mySeat, duty: true, st: 'working', line: '다시 시작!' }); }, 500);
   });
   $('#setClose').addEventListener('click', () => $('#settings').classList.add('hide'));
   $('#settings').addEventListener('click', ev => { if (ev.target.id === 'settings') $('#settings').classList.add('hide'); });
 
+  // PC 사이드 탭 (오피스 · 캘린더 · 프로젝트)
+  $$('.side-tab').forEach(t => t.addEventListener('click', () => {
+    $$('.side-tab').forEach(x => x.classList.toggle('on', x === t));
+    const k = t.dataset.tab;
+    $('#sideOffice').classList.toggle('hide', k !== 'office');
+    $('#sideCal').classList.toggle('hide', k !== 'cal');
+    $('#sideProj').classList.toggle('hide', k !== 'proj');
+    if (k === 'cal') renderCal();
+    if (k === 'proj') renderProjects();
+  }));
+
+  // 캘린더 · 프로젝트 (PC·모바일 공통 — data-act 로 위임)
+  document.addEventListener('click', ev => {
+    const el = ev.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act;
+    if (act === 'cal-prev') { shiftMonth(-1); renderCal(); }
+    else if (act === 'cal-next') { shiftMonth(1); renderCal(); }
+    else if (act === 'cal-today') {
+      const d = new Date();
+      calCur = { y: d.getFullYear(), m: d.getMonth() };
+      calSel = '';
+      renderCal();
+    }
+    else if (act === 'cal-all') { calSel = ''; renderCal(); }
+    else if (act === 'cal-day') {
+      const d = el.dataset.date || '';
+      calSel = (calSel === d) ? '' : d;
+      syncEvDateInputs();
+      renderCal();
+    }
+    else if (act === 'cal-add') {
+      if (evFormOpen) { evFormOpen = false; renderCal(); }
+      else openEvForm(el.closest('.calpane'));
+    }
+    else if (act === 'ev-cancel') { evFormOpen = false; renderCal(); }
+    else if (act === 'ev-save') saveEvent(el.closest('.calpane'));
+    else if (act === 'ev-toggle') toggleEvent(el.dataset.id);
+    else if (act === 'ev-del') deleteEvent(el.dataset.id);
+    else if (act === 'pj-add') {
+      if (pjFormOpen) { pjFormOpen = false; renderProjects(); }
+      else openPjForm(el.closest('.projpane'));
+    }
+    else if (act === 'pj-cancel') { pjFormOpen = false; renderProjects(); }
+    else if (act === 'pj-save') saveProject(el.closest('.projpane'));
+    else if (act === 'pj-st') cycleProject(el.dataset.id);
+    else if (act === 'pj-del') deleteProject(el.dataset.id);
+  });
+
   // 모바일 탭
   $$('.mtab').forEach(t => t.addEventListener('click', () => {
     $$('.mtab').forEach(x => x.classList.toggle('on', x === t));
     const tab = t.dataset.tab;
-    $('#paneChat').classList.toggle('hide', tab !== 'chat');
-    $('#paneStaff').classList.toggle('hide', tab !== 'staff');
+    $$('.mpane').forEach(p => p.classList.toggle('hide', p.dataset.pane !== tab));
     if (tab === 'chat') { const b = $('#chatLogMob'); b.scrollTop = b.scrollHeight; }
+    if (tab === 'cal') renderCal();
+    if (tab === 'proj') renderProjects();
+    const pane = $('.mpane[data-pane="' + tab + '"]');
+    if (pane) { try { pane.scrollTop = 0; } catch (e) {} }
   }));
 
   window.addEventListener('resize', () => fitStage());
