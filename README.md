@@ -84,7 +84,10 @@
 고친 뒤 `python3 _build/build.py` 를 실행하면 `index.html`과 미리보기 사본이 다시 만들어집니다.
 
 검수 스크립트: `_build/shot.py` (PC/모바일 스크린샷), `_build/test.py` (상태·자리·멘션·출퇴근),
-`_build/test_rest.py` (클라우드 REST 송수신 검증).
+`_build/test_rest.py` (클라우드 REST 송수신 검증), `_build/test_calproj.py` (캘린더·프로젝트 탭 — 데모),
+`_build/test_rest_calproj.py` (캘린더·프로젝트 REST 경로 — mock DB).
+
+> 검수 스크립트는 `?db=`(빈 값)로 열어 **데모 모드**에서 돌립니다. 공용 `office` 방에 테스트 흔적을 남기지 않기 위해서예요.
 
 ## 이번 시안에서 뺀 것
 
